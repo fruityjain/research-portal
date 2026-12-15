@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}My Papers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">My Papers</h2>
+  <a href="{% url 'paper_create' %}" class="btn btn-primary">+ Submit Paper</a>
+</div>
+{% include 'papers/_paper_table.html' %}
+{% endblock %}

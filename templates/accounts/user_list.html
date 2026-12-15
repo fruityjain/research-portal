@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<h2 class="mb-3">Users &amp; Roles</h2>
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr><th>Username</th><th>Name</th><th>Email</th><th>Institution</th><th>Role</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr><td>{{ u.username }}</td><td>{{ u.get_full_name }}</td><td>{{ u.email }}</td><td>{{ u.profile.institution }}</td>
+      <td><span class="badge bg-{% if u.profile.role == 'ADMIN' %}danger{% else %}info{% endif %}">{{ u.profile.get_role_display }}</span></td>
+      <td>{% if u != user %}
+        <form method="post" action="{% url 'toggle_role' u.pk %}">{% csrf_token %}
+          <button class="btn btn-sm btn-outline-primary">{% if u.profile.role == 'ADMIN' %}Make User{% else %}Make Admin{% endif %}</button>
+        </form>{% endif %}</td></tr>
+  {% endfor %}
+  </tbody></table></div>
+{% endblock %}

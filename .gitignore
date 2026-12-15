@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+staticfiles/
+venv/
+.venv/
+.r1/
+db.sqlite3
+media/papers/

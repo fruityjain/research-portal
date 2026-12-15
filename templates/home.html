@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Research Paper Portal{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="mb-0">Welcome, {{ user.get_full_name|default:user.username }}</h2>
+    <p class="text-muted mb-0">{% if is_admin_user %}Admin dashboard — all submissions{% else %}Your submissions at a glance{% endif %}</p>
+  </div>
+  <a href="{% url 'paper_create' %}" class="btn btn-primary">+ Submit Paper</a>
+</div>
+
+<div class="row g-3 mb-4">
+  {% for label, count, color in stats %}
+  <div class="col-6 col-md">
+    <div class="card stat-card border-{{ color }}"><div class="card-body text-center">
+      <div class="display-6 text-{{ color }}">{{ count }}</div>
+      <div class="text-muted">{{ label }}</div>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-header fw-semibold">Recent papers</div>
+      <ul class="list-group list-group-flush">
+        {% for p in recent %}
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div><a href="{{ p.get_absolute_url }}" class="fw-semibold text-decoration-none">{{ p.title }}</a>
+            <div class="small text-muted">{{ p.category }} · {{ p.authors }}</div></div>
+          <span class="badge bg-{{ p.status_badge }}">{{ p.get_status_display }}</span>
+        </li>
+        {% empty %}<li class="list-group-item text-muted">No papers yet. Submit your first one!</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-header fw-semibold">Quick links</div>
+      <div class="list-group list-group-flush">
+        <a class="list-group-item list-group-item-action" href="{% url 'paper_list' %}">🔍 Search &amp; browse papers</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'paper_create' %}">📝 Submit a new paper</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'my_papers' %}">📁 My submissions</a>
+        {% if is_admin_user %}
+        <a class="list-group-item list-group-item-action" href="{% url 'category_list' %}">🏷️ Manage categories ({{ category_count }})</a>
+        <a class="list-group-item list-group-item-action" href="{% url 'user_list' %}">👥 Manage users</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

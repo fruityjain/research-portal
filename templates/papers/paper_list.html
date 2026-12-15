@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Browse Papers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Browse Papers</h2>
+  <a href="{% url 'paper_create' %}" class="btn btn-primary">+ Submit Paper</a>
+</div>
+<form method="get" class="row g-2 mb-3 filter-bar">
+  <div class="col-md-4"><input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Search title, author, keyword, abstract…"></div>
+  <div class="col-md-2"><select name="category" class="form-select"><option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.pk }}" {% if sel_category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select name="status" class="form-select"><option value="">All statuses</option>
+    {% for v, l in statuses %}<option value="{{ v }}" {% if sel_status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select name="sort" class="form-select">
+    <option value="-submitted_at" {% if sort == '-submitted_at' %}selected{% endif %}>Newest first</option>
+    <option value="submitted_at" {% if sort == 'submitted_at' %}selected{% endif %}>Oldest first</option>
+    <option value="title" {% if sort == 'title' %}selected{% endif %}>Title A–Z</option>
+    <option value="-title" {% if sort == '-title' %}selected{% endif %}>Title Z–A</option></select></div>
+  <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary flex-fill">Filter</button>
+    <a href="{% url 'paper_list' %}" class="btn btn-outline-secondary">Reset</a></div>
+</form>
+<p class="text-muted small">{{ papers.count }} paper{{ papers.count|pluralize }} found</p>
+{% include 'papers/_paper_table.html' %}
+{% endblock %}

@@ -1,0 +1,6 @@
+body { background: #f5f7fb; }
+.stat-card { border-width: 0 0 4px 0; border-radius: .75rem; box-shadow: 0 2px 6px rgba(0,0,0,.05); }
+.card { border-radius: .75rem; border: 0; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.stat-card.card { border-bottom-style: solid; }
+.filter-bar { background: #fff; padding: .75rem; border-radius: .75rem; box-shadow: 0 2px 6px rgba(0,0,0,.05); margin-inline: 0; }
+.table > :not(caption) > * > * { padding: .75rem; }

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ paper.title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card"><div class="card-body">
+      <div class="d-flex justify-content-between">
+        <h3>{{ paper.title }}</h3>
+        <span class="badge bg-{{ paper.status_badge }} align-self-start">{{ paper.get_status_display }}</span>
+      </div>
+      <p class="text-muted mb-1"><strong>Authors:</strong> {{ paper.authors }}</p>
+      <p class="text-muted mb-1"><strong>Category:</strong> {{ paper.category }} &nbsp;|&nbsp; <strong>Keywords:</strong> {{ paper.keywords|default:"—" }}</p>
+      <p class="text-muted"><strong>Submitted by:</strong> {{ paper.submitted_by.username }} on {{ paper.submitted_at|date:"d M Y, H:i" }}</p>
+      <h6>Abstract</h6>
+      <p style="white-space: pre-line">{{ paper.abstract }}</p>
+      {% if paper.file %}<a class="btn btn-outline-primary btn-sm" href="{{ paper.file.url }}" target="_blank">📎 Download PDF</a>{% endif %}
+      {% if can_modify %}
+        <hr>
+        <a href="{% url 'paper_update' paper.pk %}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'paper_delete' paper.pk %}" class="btn btn-danger btn-sm">Delete</a>
+      {% endif %}
+      <a href="{% url 'paper_list' %}" class="btn btn-link btn-sm">← Back</a>
+    </div></div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card mb-3"><div class="card-header fw-semibold">Reviews ({{ reviews|length }})</div>
+      <ul class="list-group list-group-flush">
+        {% for r in reviews %}
+        <li class="list-group-item"><div class="d-flex justify-content-between">
+            <strong>{{ r.rating }}/10</strong><span class="badge bg-secondary">{{ r.get_decision_display }}</span></div>
+          <div class="small">{{ r.comments }}</div>
+          <div class="small text-muted">— {{ r.reviewer.username }}, {{ r.created_at|date:"d M Y" }}</div></li>
+        {% empty %}<li class="list-group-item text-muted">No reviews yet.</li>{% endfor %}
+      </ul></div>
+
+    {% if review_form %}
+    <div class="card"><div class="card-header fw-semibold">Add review (Admin)</div><div class="card-body">
+      <form method="post" action="{% url 'review_create' paper.pk %}">{% csrf_token %}
+        {% for f in review_form %}<div class="mb-2"><label class="form-label small">{{ f.label }}</label>{{ f }}</div>{% endfor %}
+        <button class="btn btn-primary btn-sm">Save review</button>
+      </form></div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
