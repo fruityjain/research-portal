@@ -37,13 +37,3 @@ Open http://127.0.0.1:8000/ . To choose your own passwords:
 
 Run tests: `python manage.py test`
 
-## Deploy (Render, free tier)
-1. Push this folder to a GitHub repo.
-2. On render.com → New → Blueprint → select the repo (uses `render.yaml`).
-3. Set `ADMIN_PASSWORD` and `DEMO_PASSWORD` in the dashboard (never commit them).
-4. Submit the generated `https://....onrender.com` URL and share examiner credentials privately.
-
-Note: SQLite and uploaded files reset on each Render redeploy (free tier); `seed` recreates demo data.
-
-## Individual modification
-See `MODIFICATION_NOTE.md`.
